@@ -1,49 +1,25 @@
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.util.Comparator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 public class Task4LinkedList {
     public static void main(String[] args) {
-        LinkedList<Item> list = new LinkedList<>();
-        
-        try (Scanner scanner = new Scanner(new File("data.txt"))) {
-            while (scanner.hasNext()) {
-                list.add(new Item(scanner.nextInt(), scanner.next()));
-            }
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        }
+        LinkedList<Car> list = new LinkedList<>(CsvReader.read("Auto.csv"));
 
-        for (Item item : list) {
-            System.out.println(item);
-        }
-        
-        for (int i = list.size() - 1; i >= 0; i--) {
-            System.out.println(list.get(i));
-        }
+        for (Car car : list) System.out.println(car);
+        for (int i = list.size() - 1; i >= 0; i--) System.out.println(list.get(i));
 
         System.out.println("First: " + list.getFirst());
         System.out.println("Last: " + list.getLast());
-
-        System.out.println("Index of 3 Cherry: " + list.indexOf(new Item(3, "Cherry")));
-
+        System.out.println("Index of first: " + list.indexOf(list.getFirst()));
         System.out.println("Element at 1: " + list.get(1));
+        System.out.println("Sublist: " + list.subList(1, 3));
 
-        List<Item> subList = list.subList(1, 3);
-        System.out.println("Sublist: " + subList);
+        list.sort(Comparator.comparing(Car::getName));
+        System.out.println("Sorted: " + list.subList(0, 3));
 
-        list.sort(Comparator.comparing(Item::getName));
-        System.out.println("Sorted: " + list);
-
-        list.addFirst(new Item(0, "Apricot"));
-        list.addLast(new Item(6, "Fig"));
-
+        list.addFirst(new Car(25, 4, 110, 80, 2200, 14.5, 81, 2, "aaa car"));
+        list.addLast(new Car(30, 4, 120, 90, 2500, 15.0, 82, 1, "zzz car"));
         list.remove(0);
-        list.remove(new Item(3, "Cherry"));
-        
-        System.out.println("Final: " + list);
+        list.remove(list.getFirst());
+        System.out.println("Final size: " + list.size());
     }
 }
