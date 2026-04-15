@@ -9,15 +9,22 @@ class CsvReader {
             while ((line = br.readLine()) != null) {
                 String[] p = line.split(",");
                 if (p.length < 9) continue;
+
                 cars.add(new Car(
-                    Integer.parseInt(p[0].trim()), Integer.parseInt(p[1].trim()),
-                    Integer.parseInt(p[2].trim()), Integer.parseInt(p[3].trim()),
-                    Integer.parseInt(p[4].trim()), Double.parseDouble(p[5].trim()),
-                    Integer.parseInt(p[6].trim()), Integer.parseInt(p[7].trim()),
+                    (int) Double.parseDouble(p[0].trim()),
+                    (int) Double.parseDouble(p[1].trim()),
+                    (int) Double.parseDouble(p[2].trim()),
+                    (int) Double.parseDouble(p[3].trim()),
+                    (int) Double.parseDouble(p[4].trim()),
+                    Double.parseDouble(p[5].trim()),
+                    (int) Double.parseDouble(p[6].trim()),
+                    (int) Double.parseDouble(p[7].trim()),
                     p[8].trim().replaceAll("^\"|\"$", "")
                 ));
             }
-        } catch (IOException e) { e.printStackTrace(); }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         return cars;
     }
 }
